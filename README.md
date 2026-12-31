@@ -26,6 +26,6 @@ I build deterministic, tested back-office software in **Python, FastAPI, Docker,
 
 ## Infrastructure & Core Stack
 
-- **Backend & Data:** Python 3.12, FastAPI, Pydantic v2, REST/JSON/XML, `defusedxml`, `Decimal`, `pytest`
+- **Backend & Data:** Python 3.12, FastAPI, SQL (normalized read-only SQLite schemas & parameterized queries), Pydantic v2, REST/JSON/XML, `defusedxml`, `Decimal`, `pytest`, Playwright E2E
 - **Automation & ERP/E-Commerce:** n8n, webhooks, OIOUBL 2.02, Peppol BIS 3.0, e-conomic, Business Central, Uniconta, Minuba, Ordrestyring, Shopify, WooCommerce, Magento 2
 - **Ops & Security:** Hardened Ubuntu 24.04 VPS, Docker Compose (`read_only`, non-root, `no-new-privileges`), Caddy HTTP/3 + HSTS + strict CSP, UFW + Fail2ban + Tailscale, encrypted off-site Restic backups, GitHub Actions CI, WCAG 2.1 AA
