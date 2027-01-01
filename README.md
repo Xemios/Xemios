@@ -1,6 +1,6 @@
 # Hi, I'm Calvin Smith Aalbaek 👋
 
-**AI/RAG, Workflow Automation, ERP Integration & Cloud/DevOps Engineer** · **Aarhus, Denmark (CET)** · **Danish (native) · English (fluent)**
+**AI/RAG, Workflow Automation, ERP Integration & Cloud/DevOps Engineer** · **Aarhus, Denmark (CET)** · **Trilingual Native: Danish, English & French**
 
 I build, test, and operate production back-office software in **Python/FastAPI, strict TypeScript/React, PostgreSQL (`pgvector`), Azure Terraform, and Power Automate / Make / n8n**. I pair high-velocity AI-native development with strict deterministic verification gates — exact `Decimal` financial math, XXE-safe `defusedxml`, race-tested PostgreSQL `UNIQUE` webhook idempotency, automated RAG evaluation benchmarks, and 4-surface Playwright Chromium E2E in CI.
 
