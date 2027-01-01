@@ -6,7 +6,7 @@ I build, test, and operate production back-office software in **Python/FastAPI, 
 
 - 🌐 **Portfolio & Live Demos:** [smithaalbaek.dk](https://smithaalbaek.dk) (DA) · [smithaalbaek.dk/en/](https://smithaalbaek.dk/en/) (EN) · [ADR-001 Architecture Trade-Offs](https://github.com/Xemios/smithaalbaek-platform/blob/main/docs/ADR-001-architecture-tradeoffs.md)
 - 📄 **1-Page Profile PDFs:** [Engineering, AI/RAG & Cloud (EN)](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Engineering-EN.pdf) · [Automation & ERP (DA)](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Automation-ERP-DA.pdf) · [General EN](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Profile-and-Projects-EN.pdf) · [General DA](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Profil-og-Projekter.pdf)
-- 📬 **Contact & Availability:** `aalbaekc@gmail.com` · Open to **full-time remote (EU/CET)**, **hybrid in Aarhus (1–2 days/wk)**, or technical project employment.
+- 📬 **Contact & Booking:** [Book a 15-min intro (Cal.com)](https://cal.com/smithaalbaek) · `aalbaekc@gmail.com` · Open to **full-time remote (EU/CET)**, **hybrid in Aarhus (1–2 days/wk)**, or technical project employment.
 
 ---
 
