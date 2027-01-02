@@ -6,7 +6,7 @@ I build, test, and operate production back-office software in **Python/FastAPI, 
 
 - 🌐 **Portfolio & Live Demos:** [smithaalbaek.dk](https://smithaalbaek.dk) (DA) · [smithaalbaek.dk/en/](https://smithaalbaek.dk/en/) (EN) · [ADR-001 Architecture Trade-Offs](https://github.com/Xemios/smithaalbaek-platform/blob/main/docs/ADR-001-architecture-tradeoffs.md)
 - 📄 **1-Page Profile PDFs:** [Engineering, AI/RAG & Cloud (EN)](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Engineering-EN.pdf) · [Automation & ERP (DA)](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Automation-ERP-DA.pdf) · [General EN](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Profile-and-Projects-EN.pdf) · [General DA](https://smithaalbaek.dk/Calvin-Smith-Aalbaek-Profil-og-Projekter.pdf)
-- 📬 **Contact & Hiring Options (Paid Only):** [Book a 15-min intro (Cal.com)](https://cal.com/smithaalbaek) · [LinkedIn](https://www.linkedin.com/in/smithaalbaek/) · `aalbaekc@gmail.com`
+- 📬 **Contact & Hiring Options (Paid Only):** `aalbaekc@gmail.com` · [LinkedIn](https://www.linkedin.com/in/smithaalbaek/) · [smithaalbaek.dk](https://smithaalbaek.dk/en/)
   - **1) Full-Time:** Aarhus Hybrid (1–3d/wk) or EU Remote
   - **2) Paid Part-Time:** `15–25h/wk`
   - **3) Paid 1–2 Week Backlog Trial Sprint:** `15–20h` via Factofly / Worksome / CVR on a concrete backlog task
