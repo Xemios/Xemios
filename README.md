@@ -34,17 +34,25 @@ flowchart LR
 
 | Live Service / Blueprint | What It Does | Key Engineering Details |
 | --- | --- | --- |
-| **[hub.smithaalbaek.dk](https://hub.smithaalbaek.dk/?lang=en)** · [OpenAPI](https://hub.smithaalbaek.dk/api/docs) | Unified **Operations, Hybrid RAG & Idempotent Webhook Hub** (bilingual DA/EN) | Strict **TypeScript + React 19**, **FastAPI**, **PostgreSQL 16 + `pgvector` HNSW + Alembic**, multilingual neural ONNX embeddings (`fastembed`) + `tsvector` RRF (`k=60`) + deterministic CI eval harness, HMAC-SHA256 webhooks + DB `UNIQUE` idempotency + DLQ replay, Prometheus/OpenTelemetry |
+| **[hub.smithaalbaek.dk](https://hub.smithaalbaek.dk/?lang=en)** · [OpenAPI](https://hub.smithaalbaek.dk/api/docs) | Unified **Operations, Hybrid RAG & Idempotent Webhook Hub** (bilingual DA/EN) | Strict **TypeScript + React 19**, **FastAPI**, **PostgreSQL 16 + `pgvector` HNSW + Alembic**, multilingual INT8 ONNX embeddings (`fastembed`) + `tsvector` RRF (`k=60`) + 28-case CI eval harness (`28/28`, `98.6%` P@3, `1.000` MRR), HMAC-SHA256 webhooks + DB `UNIQUE` idempotency + DLQ replay, Prometheus/OpenTelemetry |
 | **[faktura.smithaalbaek.dk](https://faktura.smithaalbaek.dk/?lang=en)** · [FR](https://faktura.smithaalbaek.dk/?lang=fr) · [OpenAPI](https://faktura.smithaalbaek.dk/api/docs) | Trilingual (`DA / EN / FR`) audit of **OIOUBL 2.02 / Peppol BIS 3.0** XML & French **Factur-X (CII & PDF/A-3)** `<Invoice>` / `<CreditNote>` → e-conomic draft JSON schema + DA/EN/FR dispute email | Exact `Decimal` math (declared VAT/TVA incl. 25% DK & 20% FR, zero floating-point/LLM drift), XXE-safe `defusedxml`, `PRAGMA query_only = ON` SQLite catalog, 512 KB upload cap |
 | **[ordre.smithaalbaek.dk](https://ordre.smithaalbaek.dk/?lang=en)** · [OpenAPI](https://ordre.smithaalbaek.dk/api/docs) | Bilingual (`DA / EN`) parser converting messy DA/EN/FR B2B order emails (incl. EAN-13 & export pack multipliers) into draft connectors/schemas (`e-conomic` / `Business Central` / `Uniconta`) | Deterministic SKU/EAN, pack-multiplier & week-date extraction, explicit human-in-the-loop QA flags (zero silent failures) |
-| **[Workflows, ADR & Cloud IaC](https://github.com/Xemios/smithaalbaek-platform)** | Executed **n8n**, **Microsoft Power Automate**, and **Make.com** blueprints + validated **Azure Terraform**, **Kubernetes/Helm**, & **Prometheus/Grafana** IaC | Production hardened Docker/Caddy/Ubuntu stack (`cap_drop: [ALL]`), schema-validated `azurerm` Container Apps + private VNet Postgres 16 & K8s 1.30 `kubeconform` manifests, 6-job DevSecOps CI (`149` unit/DB/UI tests + `4/4` Playwright E2E, `ruff`/`bandit` SAST) |
+| **[Workflows, ADR & Cloud IaC](https://github.com/Xemios/smithaalbaek-platform)** | Executed **n8n**, **Microsoft Power Automate**, and **Make.com** blueprints + validated **Azure Terraform**, **Kubernetes/Helm**, & **Prometheus/Grafana** IaC | Production hardened Docker/Caddy/Ubuntu stack (`cap_drop: [ALL]`), schema-validated `azurerm` Container Apps + private VNet Postgres 16 & K8s 1.30 `kubeconform` manifests, 6-job DevSecOps CI (`154` automated tests: `150` unit/DB/UI + `4/4` Playwright E2E, `ruff`/`bandit` SAST) |
 
 ![Executed 2-track n8n workflow](https://raw.githubusercontent.com/Xemios/smithaalbaek-platform/main/workflows/n8n-workflow-screenshot.png)
 
 ---
 
+## Selected Open-Source Contributions
+
+- **[`dreamshiftdev/dreamshift#9380`](https://github.com/dreamshiftdev/dreamshift/pull/9380) (Merged)** — Fixed expired `resets_at` live-usage windows overwriting active rate-limit blocks (`kit/lib/limits.mjs`, `watch.mjs` + regression test, `867`-test suite green).
+- **[`akretion/factur-x#118`](https://github.com/akretion/factur-x/pull/118) (Open)** — Wired `check_schematron` & `saxon_server_url` in `parse_ubl_cii_xml()` across UN/CEFACT CII & UBL 2.1 e-invoices.
+- **[`delmalih/n8n-nodes-pennylane#2`](https://github.com/delmalih/n8n-nodes-pennylane/pull/2) (Open)** — Fixed issue `#1` + 11 sibling `fixedCollection` UI/runtime bugs across 10 French Pennylane accounting resources for n8n.
+
+---
+
 ## Core Technical Stack
 
-- **Application, Data & AI:** Python 3.12, FastAPI, TypeScript (strict), React 19, Vite, Tailwind CSS, PostgreSQL 16 (`pgvector` HNSW + `tsvector` GIN), multilingual neural ONNX embeddings (`fastembed`), SQLAlchemy 2.0, Alembic, SQLite (read-only SQL), Hybrid RAG (RRF `k=60` & deterministic CI evals), Pydantic v2, `defusedxml`, `Decimal`
+- **Application, Data & AI:** Python 3.12, FastAPI, TypeScript (strict), React 19, Vite, Tailwind CSS, PostgreSQL 16 (`pgvector` HNSW + `tsvector` GIN), multilingual INT8 ONNX embeddings (`fastembed`), SQLAlchemy 2.0, Alembic, SQLite (read-only SQL), Hybrid RAG (RRF `k=60` & deterministic CI evals), Pydantic v2, `defusedxml`, `Decimal`
 - **Cloud IaC, SRE & Security:** Production Docker Compose + hardened Ubuntu 24.04 + Caddy HTTP/3 + HSTS + strict CSP (`cap_drop: [ALL]`), validated Terraform (Microsoft Azure) & Kubernetes/Helm IaC (`NetworkPolicy`, HPA, PDB, non-root `readOnlyRootFilesystem`), Prometheus, OpenTelemetry, Grafana, encrypted Restic + `pg_dump` backups
 - **Quality, E-Invoicing & Automation:** `pytest`, `Vitest` + React Testing Library, Playwright Chromium E2E, `ruff` & `bandit` SAST, GitHub Actions CI/CD, WCAG 2.1 AA, Microsoft Power Automate, Make.com, n8n, OIOUBL 2.02 / Peppol BIS 3.0 / Factur-X (CII & PDF/A-3), draft connectors/schemas for e-conomic, Business Central, Uniconta, Shopify
