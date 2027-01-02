@@ -46,8 +46,10 @@ flowchart LR
 ## Selected Open-Source Contributions
 
 - **[`dreamshiftdev/dreamshift#9380`](https://github.com/dreamshiftdev/dreamshift/pull/9380) (Merged)** — Fixed expired `resets_at` live-usage windows overwriting active rate-limit blocks (`kit/lib/limits.mjs`, `watch.mjs` + regression test).
-- **[`dreamshiftdev/dreamshift#9387`](https://github.com/dreamshiftdev/dreamshift/pull/9387) (Open)** — Stopped Slack DM sub-thread replies from spawning duplicate `D1:<thread_ts>` Inbox conversations on sync (`kit/lib/inboxsync.mjs` + regression test).
-- **[`dreamshiftdev/dreamshift#9388`](https://github.com/dreamshiftdev/dreamshift/pull/9388) (Open)** — Ignored signed-out and duplicate (`ready: false`) account slots when folding multi-account provider `limitedUntil` rate-limit status (`server/routes/accounts.ts` + regression test).
+- **[`dreamshiftdev/dreamshift#9387`](https://github.com/dreamshiftdev/dreamshift/pull/9387) (Merged)** — Stopped Slack DM sub-thread replies from spawning duplicate `D1:<thread_ts>` Inbox conversations on sync (`kit/lib/inboxsync.mjs` + regression test).
+- **[`dreamshiftdev/dreamshift#9388`](https://github.com/dreamshiftdev/dreamshift/pull/9388) (Merged)** — Ignored signed-out and duplicate (`ready: false`) account slots when folding multi-account provider `limitedUntil` rate-limit status (`server/routes/accounts.ts` + regression test).
+- **[`dreamshiftdev/dreamshift#9398`](https://github.com/dreamshiftdev/dreamshift/pull/9398) (Open)** — Allowed chats on a removed secondary provider account to switch to the remaining provider of the same agent instead of `400`ing (`server/routes/tasks.ts` + regression test).
+- **[`dreamshiftdev/dreamshift#9399`](https://github.com/dreamshiftdev/dreamshift/pull/9399) (Open)** — Registered a fresh OAuth client when a connector URL or auth server token endpoint changed instead of reusing stale credentials (`kit/lib/gateway.mjs` + regression test).
 - **[`akretion/factur-x#118`](https://github.com/akretion/factur-x/pull/118) (Open)** — Wired `check_schematron` & `saxon_server_url` in `parse_ubl_cii_xml()` across UN/CEFACT CII & UBL 2.1 e-invoices.
 - **[`delmalih/n8n-nodes-pennylane#2`](https://github.com/delmalih/n8n-nodes-pennylane/pull/2) (Open)** — Fixed issue `#1` + 11 sibling `fixedCollection` UI/runtime bugs across 10 French Pennylane accounting resources for n8n.
 
